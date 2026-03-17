@@ -1,11 +1,8 @@
-{
-  "": "https://railway.app/railway.schema.json",
-  "build": {
-    "builder": "NIXPACKS"
-  },
-  "deploy": {
-    "startCommand": "python main.py",
-    "restartPolicyType": "ON_FAILURE",
-    "restartPolicyMaxRetries": 10
-  }
+﻿{
+  "services": [
+    { "name": "lovable", "source": "./services/lovable", "port": 3000 },
+    { "name": "n8n", "image": "n8nio/n8n:latest" },
+    { "name": "postgres", "template": "postgres" },
+    { "name": "bytebot", "source": "./services/bytebot" }
+  ]
 }

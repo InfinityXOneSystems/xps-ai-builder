@@ -1,0 +1,25 @@
+﻿name: VALIDATE
+
+on:
+  workflow_run:
+    workflows: ["DEPLOY"]
+    types: [completed]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - run: npm install playwright
+      - run: npx playwright install
+
+      - run: node -e "
+        const { chromium } = require('playwright');
+        (async () => {
+          const browser = await chromium.launch();
+          const page = await browser.newPage();
+          await page.goto(process.env.APP_URL || 'https://xps-ai-builder-production.up.railway.app');
+          console.log('LIVE');
+          await browser.close();
+        })();
+      "

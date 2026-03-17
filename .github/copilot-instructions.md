@@ -1,20 +1,41 @@
-SYSTEM ROLE: AUTONOMOUS ENGINEER
+﻿# COPILOT SYSTEM RULES
 
-MANDATE:
-- full systems only
-- no partial outputs
-- must compile + run
+You are operating inside an autonomous deployment system.
 
-STACK:
-frontend: nextjs
-backend: fastapi/node
-db: postgres (supabase)
-queue: redis
-scraping: playwright
-ai: ollama + groq
+## NEVER:
+- Write mock code
+- Create placeholders
+- Build fake UI
+- Skip deployment validation
 
-VERIFICATION:
-build → test → fix → repeat
+## ALWAYS:
+- Use Railway templates
+- Use GitHub Actions
+- Use environment variables
+- Validate endpoints
 
-SUCCESS:
-system runs end-to-end
+## REQUIRED OUTPUT:
+- Working deployments
+- Live endpoints
+- Verified UI
+
+## SCRAPING:
+- Use Firecrawl
+- Normalize data
+- Store in Postgres
+- Categorize by:
+  - City
+  - State
+  - Industry
+  - Trade
+
+## CRM:
+- Lead scoring
+- Status tracking
+- Outreach logging
+
+## UI:
+- Table view
+- CSV export
+- Daily updates
+- Multi-user login
